@@ -24,8 +24,8 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Main,{font},78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,4,2,5,90,90,320,1
-Style: Title,{font},96,&H0000D7FF,&H0000D7FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,5,90,90,220,1
+Style: Main,{font},104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,4,2,5,90,90,320,1
+Style: Title,{font},118,&H0000D7FF,&H0000D7FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,5,90,90,220,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -74,9 +74,9 @@ def render():
         mp4 = Path(td) / "out.mp4"
         cmd = [
             "ffmpeg", "-y", "-loglevel", "error",
-            "-f", "lavfi", "-i", f"color=c=0x0B1020:s=1080x1920:d={total}:r=30",
+            "-f", "lavfi", "-i", f"color=c=0x0B1020:s=1080x1920:d={total}:r=24",
             "-vf", f"ass={ass}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28", "-r", "24",
             "-pix_fmt", "yuv420p", "-movflags", "+faststart",
             str(mp4),
         ]
