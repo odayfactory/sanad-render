@@ -18,8 +18,8 @@ FONT = os.environ.get("RENDER_FONT", "Noto Naskh Arabic")
 
 ASS_HEAD = """[Script Info]
 ScriptType: v4.00+
-PlayResX: 1080
-PlayResY: 1920
+PlayResX: 720
+PlayResY: 1280
 WrapStyle: 0
 
 [V4+ Styles]
@@ -74,7 +74,7 @@ def render():
         mp4 = Path(td) / "out.mp4"
         cmd = [
             "ffmpeg", "-y", "-loglevel", "error",
-            "-f", "lavfi", "-i", f"color=c=0x0B1020:s=1080x1920:d={total}:r=24",
+            "-f", "lavfi", "-i", f"color=c=0x0B1020:s=720x1280:d={total}:r=24",
             "-vf", f"ass={ass}",
             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28", "-r", "24",
             "-pix_fmt", "yuv420p", "-movflags", "+faststart",
